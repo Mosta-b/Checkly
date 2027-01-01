@@ -45,6 +45,12 @@ class Strings {
   static const statusPrinted = 'Imprimé – à signer';
   static const statusSigned = 'Signé';
 
+  // French check
+  static const checkFrench = 'Vérifier le français';
+  static const noMistakes = 'Aucune faute trouvée';
+  static const grammarCredit =
+      'Le texte est envoyé à LanguageTool pour vérification : https://languagetool.org';
+
   // Guide
   static const photoSoon = 'Photo to be added';
 
