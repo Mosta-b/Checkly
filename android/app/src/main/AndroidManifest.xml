@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only for the optional French check. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="Checkly"
         android:name="${applicationName}"

@@ -27,6 +27,10 @@ import 'package:checkly/features/settings/domain/repositories/settings_repositor
 import 'package:checkly/features/settings/domain/usecases/get_inspector_name.dart';
 import 'package:checkly/features/settings/domain/usecases/set_inspector_name.dart';
 import 'package:checkly/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:checkly/features/grammar_check/data/datasources/language_tool_data_source.dart';
+import 'package:checkly/features/grammar_check/data/repositories/grammar_repository_impl.dart';
+import 'package:checkly/features/grammar_check/domain/repositories/grammar_repository.dart';
+import 'package:checkly/features/grammar_check/domain/usecases/check_french.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final sl = GetIt.instance;
@@ -80,6 +84,12 @@ Future<void> init() async {
     ..registerLazySingleton<PdfRepository>(() => PdfRepositoryImpl(sl(), sl()))
     ..registerLazySingleton(() => PdfDocumentBuilder())
     ..registerLazySingleton(() => PrintingDataSource());
+
+  // ----------------------------------------------- feature: grammar_check
+  sl
+    ..registerLazySingleton(() => CheckFrench(sl()))
+    ..registerLazySingleton<GrammarRepository>(() => GrammarRepositoryImpl(sl()))
+    ..registerLazySingleton(() => LanguageToolDataSource());
 
   // ---------------------------------------------------- feature: settings
   sl
