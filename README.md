@@ -30,6 +30,15 @@ flutter pub get
 flutter run
 ```
 
+## French spell check
+
+The observation and comment boxes underline French spelling mistakes. On the phone:
+
+1. Search Settings for **Spell checker**, turn it on and set its language to **French**.
+2. Add French to your keyboard (for example Gboard).
+
+It catches spelling, not all grammar, so read the form once before printing.
+
 ## Adding a checklist
 
 No Dart code is needed if the paper form has the same layout: sections of points

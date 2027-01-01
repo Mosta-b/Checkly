@@ -474,6 +474,8 @@ class _FillViewState extends State<_FillView> {
             maxLines: 3,
             textCapitalization: TextCapitalization.sentences,
             // Android: uses the phone's spell checker (red underline + suggestions).
+            // French only: asks the keyboard to switch to French here.
+            hintLocales: const [Locale('fr', 'FR')],
             spellCheckConfiguration: SpellCheckConfiguration(),
             decoration: const InputDecoration(
               labelText: Strings.observation,
@@ -518,6 +520,8 @@ class _FillViewState extends State<_FillView> {
             minLines: 3,
             maxLines: 8,
             textCapitalization: TextCapitalization.sentences,
+            // French only: asks the keyboard to switch to French here.
+            hintLocales: const [Locale('fr', 'FR')],
             spellCheckConfiguration: SpellCheckConfiguration(),
             decoration: InputDecoration(
               labelText: s.template!.commentLabel.replaceAll(':', '').trim(),
