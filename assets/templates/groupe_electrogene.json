@@ -49,75 +49,75 @@
   ],
   "guide": {
     "CONTROLE GROUPE ELECTROGENE": {
-      "text": "Contrôle de sécurité et mécanique du groupe électrogène, la machine qui produit l'électricité.",
+      "text": "Safety and mechanical check of the generator set, the machine that produces electricity.",
       "image": "assets/images/guide/groupe.jpg"
     },
     "N° et date du CTR": {
-      "text": "Numéro et date du document CTR de ce groupe. Recopiez-les depuis le document.",
+      "text": "Number and date of this generator's CTR document. Copy them from the document.",
       "image": "assets/images/guide/ctr.jpg"
     },
     "PARTIE  SECURITE": {
-      "text": "Les éléments qui protègent les personnes contre le feu, l'électricité et les accidents.",
+      "text": "The parts that protect people from fire, electricity and accidents.",
       "image": "assets/images/guide/partie_securite.jpg"
     },
     "Bouchon de réservoir.": {
-      "text": "Le bouchon du réservoir de gasoil : présent, bien fermé, sans fuite.",
+      "text": "The diesel tank cap: in place, closed tightly, no leak.",
       "image": "assets/images/guide/bouchon_reservoir.jpg"
     },
     "Barre d'attelage": {
-      "text": "La barre qui sert à accrocher et tirer le groupe : solide, non tordue, non fissurée.",
+      "text": "The bar used to hitch and tow the generator: solid, not bent, not cracked.",
       "image": "assets/images/guide/barre_attelage.jpg"
     },
     "Indicateur de courant": {
-      "text": "L'ampèremètre du tableau de commande (A) : présent, lisible et fonctionnel.",
+      "text": "The ammeter (A) on the control panel: present, readable and working.",
       "image": "assets/images/guide/indicateur_courant.jpg"
     },
     "Indicateur de tension": {
-      "text": "Le voltmètre du tableau de commande (V) : présent, lisible et fonctionnel.",
+      "text": "The voltmeter (V) on the control panel: present, readable and working.",
       "image": "assets/images/guide/indicateur_tension.jpg"
     },
     "Isolation des câbles électriques": {
-      "text": "La gaine des câbles : pas de coupure, de brûlure ni de fil nu.",
+      "text": "The cable sheathing: no cuts, burns or bare wires.",
       "image": "assets/images/guide/isolation_cables.jpg"
     },
     "Fixation des câbles électrique": {
-      "text": "Les câbles sont bien attachés et serrés : rien ne pend ni ne frotte.",
+      "text": "The cables are firmly attached: nothing hanging or rubbing.",
       "image": "assets/images/guide/fixation_cables.jpg"
     },
     "Mise a la terre": {
-      "text": "Le câble relié au piquet de terre : présent et bien serré des deux côtés.",
+      "text": "The cable connected to the earth rod: present and tight at both ends.",
       "image": "assets/images/guide/mise_a_la_terre.jpg"
     },
     "Disjoncteur d'arrêt d'urgence": {
-      "text": "Le dispositif qui coupe le groupe en cas de danger : accessible et en bon état. Ne le testez que si vous y êtes autorisé.",
+      "text": "The device that shuts the generator down in danger: easy to reach and in good condition. Test it only if you are authorised.",
       "image": "assets/images/guide/arret_urgence.jpg"
     },
     "Pare flamme": {
-      "text": "La protection à l'échappement qui retient les flammes et étincelles : présente et non percée.",
+      "text": "The guard on the exhaust that stops flames and sparks: present, with no holes.",
       "image": "assets/images/guide/pare_flamme.jpg"
     },
     "Extincteur": {
-      "text": "L'extincteur près du groupe : accessible, plombé, pression correcte, contrôle non périmé.",
+      "text": "The fire extinguisher near the generator: easy to reach, sealed, correct pressure, inspection not expired.",
       "image": "assets/images/guide/extincteur.jpg"
     },
     "PARTIE MECANIQUE": {
-      "text": "Les éléments qui font démarrer et fonctionner le moteur.",
+      "text": "The parts that start and run the engine.",
       "image": "assets/images/guide/partie_mecanique.jpg"
     },
     "Batterie": {
-      "text": "La batterie de démarrage : bien fixée, cosses serrées et propres, sans fuite.",
+      "text": "The starter battery: firmly fixed, terminals tight and clean, no leak.",
       "image": "assets/images/guide/batterie.jpg"
     },
     "Vérification des fuites (gasoil et huiles).": {
-      "text": "Regardez sous le moteur, le réservoir et les tuyaux : aucune goutte ni tache.",
+      "text": "Look under the engine, the tank and the hoses: no drops or stains.",
       "image": "assets/images/guide/fuites.jpg"
     },
     "Niveaux des liquides (huiles et eaux)": {
-      "text": "Huile à la jauge et liquide de refroidissement entre le minimum et le maximum. Moteur arrêté et froid.",
+      "text": "Oil on the dipstick and coolant between minimum and maximum. Engine stopped and cold.",
       "image": "assets/images/guide/niveaux.jpg"
     },
     "Observations et Commentaire :": {
-      "text": "Remarques générales sur l'ensemble du contrôle.",
+      "text": "General remarks about the whole inspection.",
       "image": "assets/images/guide/observations.jpg"
     }
   }
