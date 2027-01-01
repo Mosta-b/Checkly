@@ -9,8 +9,9 @@ see [Adding a checklist](#adding-a-checklist).
 
 ## Get the app
 
-GitHub builds an APK on every push: **Actions** tab → latest **Build Android APK**
-run → **Artifacts** → `checkly-apk`. Unzip and install it.
+GitHub builds an APK on every push and publishes it. Open
+[Releases](https://github.com/Mosta-b/Checkly/releases/latest), download
+`checkly.apk` and install it.
 
 **Warning:** each build is signed with a temporary key. Installing over an older
 build may fail, and uninstalling first deletes all saved checklists.
