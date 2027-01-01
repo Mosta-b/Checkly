@@ -1,25 +1,85 @@
-# Checkly (offline Flutter app)
+# Checkly
 
-Fill HSE checklists fast on the phone, print the official form with the answers
-typed in, sign the paper, then move it to the archive.
+My personal, offline Flutter app to speed up filling HSE checklists at work.
+I am the only user. Fill on the phone, print the official form, sign the paper,
+then move it to the archive.
 
-Feature-first **clean architecture**: BLoC + GetIt + dartz, local SQLite.
+There is one checklist so far (generator set). Many more will come:
+see [Adding a checklist](#adding-a-checklist).
 
-## First run
+## Get the app
 
-This folder contains `lib/`, `assets/` and `pubspec.yaml` only. Generate the
-platform folders once, then run:
+GitHub builds an APK on every push: **Actions** tab → latest **Build Android APK**
+run → **Artifacts** → `checkly-apk`. Unzip and install it.
+
+**Warning:** each build is signed with a temporary key. Installing over an older
+build may fail, and uninstalling first deletes all saved checklists.
+
+To run from a computer:
 
 ```bash
-cd checkly
-flutter create --platforms=android,windows --project-name checkly .
-rm -f test/widget_test.dart      # the generated sample test no longer matches
 flutter pub get
-flutter analyze                  # fix anything the compiler flags
 flutter run
 ```
 
-## Structure
+## Adding a checklist
+
+No Dart code is needed if the paper form has the same layout: sections of points
+marked C / NC with an observation, a comment block and an inspector signature.
+A different layout needs changes in the app and in
+`lib/features/pdf_export/data/datasources/pdf_document_builder.dart`.
+
+1. Create a file in `assets/templates/`, for example `extincteurs.json`.
+2. Paste this and replace the example text with the wording of the paper form:
+
+```json
+{
+  "id": "extincteurs",
+  "title": "CONTROLE EXTINCTEURS",
+  "code": "FORM-CODE",
+  "revisionDate": "01/01/2027",
+  "dateLabel": "Date d'inspection",
+  "fields": [
+    { "key": "lieu", "label": "Emplacement" }
+  ],
+  "sections": [
+    {
+      "title": "PARTIE SECURITE",
+      "items": ["Goupille", "Manomètre"]
+    }
+  ],
+  "commentLabel": "Observations et Commentaire :",
+  "signatureLabel": "Nom et prénom de l'Inspecteur HSE",
+  "visaLabel": "Visa",
+  "quickNotes": ["RAS", "À remplacer"],
+  "guide": {
+    "Goupille": {
+      "text": "The safety pin: in place and sealed.",
+      "image": "assets/images/guide/goupille.jpg"
+    }
+  }
+}
+```
+
+3. Put the pictures in `assets/images/guide/`.
+4. Commit and push. GitHub builds the new APK. The app finds the new file by itself.
+
+Rules:
+
+- `id` must be different in every file.
+- A `guide` key must be **exactly** the title it explains (same spaces, dots and
+  accents), otherwise long-press does nothing. `guide` is optional.
+- A new picture folder must also be listed under `assets:` in `pubspec.yaml`.
+- A JSON mistake (such as a missing or extra comma) stops **all** checklists from loading.
+- **Do not add, remove or reorder points or sections in a checklist that already has
+  saved documents.** Answers are stored by position, so old documents would show them
+  on the wrong lines. Create a new file with a new `id` instead (and keep the old one).
+
+## Code
+
+Feature-first **clean architecture**: BLoC + GetIt + dartz, local SQLite.
+
+### Structure
 
 ```
 lib/
@@ -50,7 +110,7 @@ Every feature (except `home`) follows `domain/` → `data/` → `presentation/`:
 Dependency direction between features: `pdf_export` → `entries`,
 `checklist_templates`. `entries/domain` imports no other feature.
 
-## Main flows
+### Main flows
 
 - **Templates**: `TemplatesBloc` loads every JSON in `assets/templates/` once at start.
 - **Entries list**: `EntryRepository.watchEntries()` is a stream that re-emits after every
@@ -63,15 +123,3 @@ Dependency direction between features: `pdf_export` → `entries`,
   dialog and, if the paper was really printed, saves status `printed`.
 
 Status flow: `Non imprimé` → (print) → `Imprimé – à signer` → (Signé) → `Archive`.
-
-## Adding a new checklist
-
-Copy `assets/templates/groupe_electrogene.json`, change title, code, revision date,
-sections and items (keep the official wording exactly). No Dart change needed.
-
-## Not verified yet
-
-The code was written without being able to compile it (no Flutter SDK in the
-authoring environment). A static script checked that all imports, `part` files,
-string keys and asset paths resolve and that the layer rules hold, but expect to fix a
-few analyzer messages on first run, and compare the printed PDF with the paper form.
