@@ -1,0 +1,47 @@
+{
+  "id": "groupe_electrogene",
+  "title": "CONTROLE GROUPE ELECTROGENE",
+  "code": "ER.S3.26.R0",
+  "revisionDate": "13/02/2024",
+  "dateLabel": "Date d'inspection",
+  "fields": [
+    { "key": "ctr", "label": "N° et date du CTR" }
+  ],
+  "sections": [
+    {
+      "title": "PARTIE  SECURITE",
+      "items": [
+        "Bouchon de réservoir.",
+        "Barre d'attelage",
+        "Indicateur de courant",
+        "Indicateur de tension",
+        "Isolation des câbles électriques",
+        "Fixation des câbles électrique",
+        "Mise a la terre",
+        "Disjoncteur d'arrêt d'urgence",
+        "Pare flamme",
+        "Extincteur"
+      ]
+    },
+    {
+      "title": "PARTIE MECANIQUE",
+      "items": [
+        "Batterie",
+        "Vérification des fuites (gasoil et huiles).",
+        "Niveaux des liquides (huiles et eaux)"
+      ]
+    }
+  ],
+  "commentLabel": "Observations et Commentaire :",
+  "signatureLabel": "Nom et prénom de l'Inspecteur HSE",
+  "visaLabel": "Visa",
+  "quickNotes": [
+    "RAS",
+    "À remplacer",
+    "À réparer",
+    "Manquant",
+    "Défectueux",
+    "Fuite constatée",
+    "Niveau bas"
+  ]
+}

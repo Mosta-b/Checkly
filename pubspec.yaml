@@ -1,0 +1,43 @@
+name: checkly
+description: Offline HSE checklist filler - fill fast, print, sign, archive.
+publish_to: "none"
+version: 0.2.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management / DI / functional error handling
+  flutter_bloc: ^9.0.0
+  equatable: ^2.0.7
+  get_it: ^8.0.3
+  dartz: ^0.10.1
+
+  # Local storage (100% offline)
+  sqflite: ^2.3.3
+  sqflite_common_ffi: ^2.3.3 # Windows / Linux desktop (later)
+  shared_preferences: ^2.3.2
+  path: ^1.9.0
+
+  # PDF + printing
+  pdf: ^3.11.1
+  printing: ^5.13.2
+
+  uuid: ^4.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/templates/
+    - assets/images/
+    - assets/fonts/
