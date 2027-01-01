@@ -28,8 +28,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp build/app/outputs/flutter-apk/app-release.apk checkly.apk
-          gh release create "$GITHUB_REF_NAME" checkly.apk \
-            --verify-tag \
-            --title "Checkly $GITHUB_REF_NAME" \
-            --notes "Checkly $GITHUB_REF_NAME" \
-            --latest
+          # The release already exists when the tag was made on the Releases page.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" checkly.apk --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" checkly.apk \
+              --verify-tag \
+              --title "Checkly $GITHUB_REF_NAME" \
+              --notes "Checkly $GITHUB_REF_NAME" \
+              --latest
+          fi
