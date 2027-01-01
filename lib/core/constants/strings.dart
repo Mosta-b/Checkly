@@ -1,4 +1,4 @@
-/// All UI texts in one place (French). Change here to translate the app.
+/// All UI texts in one place (French; long-press help in English).
 class Strings {
   static const appName = 'Checkly';
 
@@ -45,56 +45,46 @@ class Strings {
   static const statusPrinted = 'Imprimé – à signer';
   static const statusSigned = 'Signé';
 
-  // Photos
-  static const photosSection = 'Photos';
-  static const photosEmptyNote = 'Emplacements prêts. Ajoutez les photos plus tard.';
-  static const photoLabel = 'Photo';
-  static const photosHelp =
-      'Photos du site : preuve visuelle des points de contrôle. Les emplacements sont vides pour l\'instant.';
-  static const photoSlotHelp =
-      'Emplacement pour une photo du site. La photo sera ajoutée plus tard.';
+  // Guide
+  static const photoSoon = 'Photo to be added';
 
   // Long-press help
-  static const helpHint = 'Appui long sur un élément pour voir l\'aide.';
-  static const helpNewTab = 'Nouveau : créer une checklist à partir d\'un modèle.';
+  static const helpHint = 'Long-press a title to see its explanation and photo.';
+  static const helpNewTab = 'New: create a checklist from a template.';
   static const helpPendingTab =
-      'À signer : documents non imprimés, puis documents imprimés en attente de signature.';
-  static const helpArchiveTab = 'Archive : documents signés.';
-  static const helpSettingsTab = 'Réglages : votre nom d\'inspecteur.';
+      'To sign: documents not printed, then printed documents waiting for a signature.';
+  static const helpArchiveTab = 'Archive: signed documents.';
+  static const helpSettingsTab = 'Settings: your inspector name.';
   static const helpTemplate =
-      'Touchez une checklist pour la remplir. Appui long : cette aide.';
-  static const helpDate = 'Date de l\'inspection. Touchez pour la changer.';
+      'Tap a checklist to fill it. Long-press: this help.';
+  static const helpDate = 'Inspection date. Tap to change it.';
   static const helpInspector =
-      'Nom de l\'inspecteur. Touchez pour le changer, ou définissez-le dans Réglages.';
-  static const helpField = 'Champ du document. Touchez pour écrire.';
-  static const helpItem =
-      'Point de contrôle. Choisissez C (conforme) ou NC (non conforme). Appui long : cette aide.';
-  static const helpC = 'C = conforme. Le point de contrôle est respecté.';
+      'Inspector\'s name. Tap to change it, or set it in Settings.';
+  static const helpC = 'C = compliant. The check point is met.';
   static const helpNc =
-      'NC = non conforme. Le point de contrôle ne va pas. Ajoutez une observation.';
+      'NC = non-compliant. Something is wrong with this point. Add an observation.';
   static const helpObservation =
-      'Observation : note libre sur ce point. Exemple : la cause de la non-conformité.';
+      'Observation: a free note on this point, for example the cause of the problem.';
   static const helpQuickNote =
-      'Touchez pour ajouter cette phrase à l\'observation.';
-  static const helpAllOk = 'Met tous les points de cette section en C.';
-  static const helpComment = 'Commentaire général pour tout le document.';
+      'Tap to add this phrase to the observation.';
+  static const helpAllOk = 'Marks every point in this section as C.';
   static const helpProgress =
-      'Progression : nombre de points remplis sur le total.';
+      'Progress: points filled out of the total.';
   static const helpPrint =
-      'Imprime le document en PDF. Après l\'impression, le document passe dans « À signer ».';
-  static const helpShare = 'Partage le PDF (email, WhatsApp…).';
-  static const helpMenu = 'Menu : partager le PDF.';
+      'Prints the document as a PDF. After printing, it moves to "À signer".';
+  static const helpShare = 'Shares the PDF (email, WhatsApp…).';
+  static const helpMenu = 'Menu: share the PDF.';
   static const helpSign =
-      'Marque le document comme signé. Il passe dans Archive.';
+      'Marks the document as signed. It moves to "Archive".';
   static const helpStatus =
-      'État du document : non imprimé, imprimé (à signer) ou signé.';
-  static const helpOpen = 'Touchez pour ouvrir et modifier le document.';
+      'Document status: not printed, printed (to sign) or signed.';
+  static const helpOpen = 'Tap to open and edit the document.';
   static const helpSearch =
-      'Recherche par date, modèle, N° ou champ du document.';
+      'Search by date, template, number or document field.';
   static const helpEntryMenu =
-      'Menu : annuler la signature ou supprimer le document.';
+      'Menu: cancel the signature or delete the document.';
   static const helpAuthor =
-      'Votre nom. Il est écrit automatiquement dans chaque nouveau document.';
+      'Your name. It is filled in automatically on each new document.';
 
   // Settings
   static const authorSection = 'Auteur';

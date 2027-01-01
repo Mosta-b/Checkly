@@ -5,7 +5,10 @@
   "revisionDate": "13/02/2024",
   "dateLabel": "Date d'inspection",
   "fields": [
-    { "key": "ctr", "label": "N° et date du CTR" }
+    {
+      "key": "ctr",
+      "label": "N° et date du CTR"
+    }
   ],
   "sections": [
     {
@@ -43,5 +46,79 @@
     "Défectueux",
     "Fuite constatée",
     "Niveau bas"
-  ]
+  ],
+  "guide": {
+    "CONTROLE GROUPE ELECTROGENE": {
+      "text": "Safety and mechanical check of the generator set, the machine that produces electricity.",
+      "image": "assets/images/guide/groupe.jpg"
+    },
+    "N° et date du CTR": {
+      "text": "Number and date of this generator's CTR document. Copy them from the document.",
+      "image": "assets/images/guide/ctr.jpg"
+    },
+    "PARTIE  SECURITE": {
+      "text": "The parts that protect people from fire, electricity and accidents.",
+      "image": "assets/images/guide/partie_securite.jpg"
+    },
+    "Bouchon de réservoir.": {
+      "text": "The diesel tank cap: in place, closed tightly, no leak.",
+      "image": "assets/images/guide/bouchon_reservoir.jpg"
+    },
+    "Barre d'attelage": {
+      "text": "The bar used to hitch and tow the generator: solid, not bent, not cracked.",
+      "image": "assets/images/guide/barre_attelage.jpg"
+    },
+    "Indicateur de courant": {
+      "text": "The ammeter (A) on the control panel: present, readable and working.",
+      "image": "assets/images/guide/indicateur_courant.jpg"
+    },
+    "Indicateur de tension": {
+      "text": "The voltmeter (V) on the control panel: present, readable and working.",
+      "image": "assets/images/guide/indicateur_tension.jpg"
+    },
+    "Isolation des câbles électriques": {
+      "text": "The cable sheathing: no cuts, burns or bare wires.",
+      "image": "assets/images/guide/isolation_cables.jpg"
+    },
+    "Fixation des câbles électrique": {
+      "text": "The cables are firmly attached: nothing hanging or rubbing.",
+      "image": "assets/images/guide/fixation_cables.jpg"
+    },
+    "Mise a la terre": {
+      "text": "The cable connected to the earth rod: present and tight at both ends.",
+      "image": "assets/images/guide/mise_a_la_terre.jpg"
+    },
+    "Disjoncteur d'arrêt d'urgence": {
+      "text": "The device that shuts the generator down in danger: easy to reach and in good condition. Test it only if you are authorised.",
+      "image": "assets/images/guide/arret_urgence.jpg"
+    },
+    "Pare flamme": {
+      "text": "The guard on the exhaust that stops flames and sparks: present, with no holes.",
+      "image": "assets/images/guide/pare_flamme.jpg"
+    },
+    "Extincteur": {
+      "text": "The fire extinguisher near the generator: easy to reach, sealed, correct pressure, inspection not expired.",
+      "image": "assets/images/guide/extincteur.jpg"
+    },
+    "PARTIE MECANIQUE": {
+      "text": "The parts that start and run the engine.",
+      "image": "assets/images/guide/partie_mecanique.jpg"
+    },
+    "Batterie": {
+      "text": "The starter battery: firmly fixed, terminals tight and clean, no leak.",
+      "image": "assets/images/guide/batterie.jpg"
+    },
+    "Vérification des fuites (gasoil et huiles).": {
+      "text": "Look under the engine, the tank and the hoses: no drops or stains.",
+      "image": "assets/images/guide/fuites.jpg"
+    },
+    "Niveaux des liquides (huiles et eaux)": {
+      "text": "Oil on the dipstick and coolant between minimum and maximum. Engine stopped and cold.",
+      "image": "assets/images/guide/niveaux.jpg"
+    },
+    "Observations et Commentaire :": {
+      "text": "General remarks about the whole inspection.",
+      "image": "assets/images/guide/observations.jpg"
+    }
+  }
 }

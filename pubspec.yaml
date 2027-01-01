@@ -40,4 +40,5 @@ flutter:
   assets:
     - assets/templates/
     - assets/images/
+    - assets/images/guide/
     - assets/fonts/
