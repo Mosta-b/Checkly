@@ -9,6 +9,7 @@ import 'package:checkly/features/checklist_templates/domain/entities/checklist_t
 import 'package:checkly/features/entries/domain/entities/entry.dart';
 import 'package:checkly/features/entries/presentation/bloc/fill/fill_bloc.dart';
 import 'package:checkly/features/entries/presentation/widgets/answer_button.dart';
+import 'package:checkly/features/grammar_check/presentation/widgets/check_french_button.dart';
 import 'package:checkly/injection_container.dart';
 
 /// Entry point: provides the FillBloc, then shows the form.
@@ -484,6 +485,11 @@ class _FillViewState extends State<_FillView> {
             ),
             onChanged: (v) => bloc.add(FillNoteChanged(k, v)),
           ),
+          if (!s.isReadOnly)
+            CheckFrenchButton(
+              controller: ctrl,
+              onChanged: (v) => bloc.add(FillNoteChanged(k, v)),
+            ),
           if (!s.isReadOnly && s.template!.quickNotes.isNotEmpty) ...[
             const SizedBox(height: 6),
             Wrap(
@@ -514,22 +520,32 @@ class _FillViewState extends State<_FillView> {
     return Card(
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: TextField(
-            controller: _commentCtrl,
-            readOnly: s.isReadOnly,
-            minLines: 3,
-            maxLines: 8,
-            textCapitalization: TextCapitalization.sentences,
-            // French only: asks the keyboard to switch to French here.
-            hintLocales: const [Locale('fr', 'FR')],
-            spellCheckConfiguration: SpellCheckConfiguration(),
-            decoration: InputDecoration(
-              labelText: s.template!.commentLabel.replaceAll(':', '').trim(),
-              alignLabelWithHint: true,
-              border: const OutlineInputBorder(),
-              suffixIcon: _guide(s, s.template!.commentLabel, const Icon(Icons.info_outline)),
-            ),
-            onChanged: (v) => context.read<FillBloc>().add(FillCommentChanged(v)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: _commentCtrl,
+                readOnly: s.isReadOnly,
+                minLines: 3,
+                maxLines: 8,
+                textCapitalization: TextCapitalization.sentences,
+                // French only: asks the keyboard to switch to French here.
+                hintLocales: const [Locale('fr', 'FR')],
+                spellCheckConfiguration: SpellCheckConfiguration(),
+                decoration: InputDecoration(
+                  labelText: s.template!.commentLabel.replaceAll(':', '').trim(),
+                  alignLabelWithHint: true,
+                  border: const OutlineInputBorder(),
+                  suffixIcon: _guide(s, s.template!.commentLabel, const Icon(Icons.info_outline)),
+                ),
+                onChanged: (v) => context.read<FillBloc>().add(FillCommentChanged(v)),
+              ),
+              if (!s.isReadOnly)
+                CheckFrenchButton(
+                  controller: _commentCtrl,
+                  onChanged: (v) => context.read<FillBloc>().add(FillCommentChanged(v)),
+                ),
+            ],
           ),
         ),
     );

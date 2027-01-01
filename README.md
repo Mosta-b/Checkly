@@ -39,6 +39,13 @@ The observation and comment boxes underline French spelling mistakes. On the pho
 
 It catches spelling, not all grammar, so read the form once before printing.
 
+## Check my French
+
+The **Vérifier le français** button under an observation or comment finds spelling
+and grammar mistakes with [LanguageTool](https://languagetool.org). It needs
+internet and sends that text to their servers
+([privacy](https://languagetool.org/legal/privacy)). The rest of the app works offline.
+
 ## Adding a checklist
 
 No Dart code is needed if the paper form has the same layout: sections of points

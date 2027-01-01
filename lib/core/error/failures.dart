@@ -21,3 +21,7 @@ class TemplateFailure extends Failure {
 class PrintFailure extends Failure {
   const PrintFailure([super.message = 'Erreur d\'impression']);
 }
+
+class GrammarFailure extends Failure {
+  const GrammarFailure([super.message = 'Vérification impossible. Vérifiez internet et réessayez.']);
+}
