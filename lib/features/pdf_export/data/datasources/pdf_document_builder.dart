@@ -164,10 +164,10 @@ class PdfDocumentBuilder {
           ),
         );
 
-    pw.Widget markCell(bool marked) => pw.Padding(
+    pw.Widget markCell(pw.Widget? mark) => pw.Padding(
           padding: const pw.EdgeInsets.symmetric(horizontal: 4, vertical: 3),
           child: pw.Center(
-            child: marked ? _checkMark() : pw.SizedBox(width: 12, height: 12),
+            child: mark ?? pw.SizedBox(width: 12, height: 12),
           ),
         );
 
@@ -181,8 +181,8 @@ class PdfDocumentBuilder {
       for (var ii = 0; ii < s.items.length; ii++)
         pw.TableRow(children: [
           cell(s.items[ii]),
-          markCell(e.answers[Entry.key(si, ii)] == Answer.c),
-          markCell(e.answers[Entry.key(si, ii)] == Answer.nc),
+          markCell(e.answers[Entry.key(si, ii)] == Answer.c ? _checkMark() : null),
+          markCell(e.answers[Entry.key(si, ii)] == Answer.nc ? _xMark() : null),
           cell(e.notes[Entry.key(si, ii)] ?? ''),
         ]),
     ];
@@ -226,6 +226,22 @@ class PdfDocumentBuilder {
             ..moveTo(2, 6.2)
             ..lineTo(4.8, 2.6)
             ..lineTo(10.4, 10)
+            ..strokePath();
+        },
+      );
+
+  /// Vector X mark for the NC column, drawn without a font glyph.
+  pw.Widget _xMark() => pw.CustomPaint(
+        size: const PdfPoint(12, 12),
+        painter: (canvas, size) {
+          canvas
+            ..setStrokeColor(PdfColors.black)
+            ..setLineWidth(1.8)
+            ..setLineCap(PdfLineCap.round)
+            ..moveTo(2.6, 2.6)
+            ..lineTo(9.4, 9.4)
+            ..moveTo(9.4, 2.6)
+            ..lineTo(2.6, 9.4)
             ..strokePath();
         },
       );

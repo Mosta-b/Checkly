@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:checkly/core/constants/strings.dart';
+import 'package:checkly/core/widgets/help_tip.dart';
 import 'package:checkly/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:checkly/injection_container.dart';
 
@@ -60,16 +61,19 @@ class _NameFieldState extends State<_NameField> {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      controller: _ctrl,
-      textCapitalization: TextCapitalization.words,
-      decoration: const InputDecoration(
-        labelText: Strings.authorLabel,
-        helperText: Strings.authorHelp,
-        helperMaxLines: 2,
-        border: OutlineInputBorder(),
+    return HelpTip(
+      message: Strings.helpAuthor,
+      child: TextField(
+        controller: _ctrl,
+        textCapitalization: TextCapitalization.words,
+        decoration: const InputDecoration(
+          labelText: Strings.authorLabel,
+          helperText: Strings.authorHelp,
+          helperMaxLines: 2,
+          border: OutlineInputBorder(),
+        ),
+        onChanged: (v) => context.read<SettingsBloc>().add(SettingsInspectorChanged(v)),
       ),
-      onChanged: (v) => context.read<SettingsBloc>().add(SettingsInspectorChanged(v)),
     );
   }
 }

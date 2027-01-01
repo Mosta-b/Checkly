@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:checkly/core/constants/strings.dart';
 import 'package:checkly/core/util/format.dart';
+import 'package:checkly/core/widgets/help_tip.dart';
 import 'package:checkly/features/checklist_templates/domain/entities/checklist_template.dart';
 import 'package:checkly/features/entries/domain/entities/entry.dart';
 import 'package:checkly/features/entries/presentation/bloc/fill/fill_bloc.dart';
@@ -190,6 +191,7 @@ class _FillViewState extends State<_FillView> {
         title: Text(t.title, style: const TextStyle(fontSize: 16)),
         actions: [
           PopupMenuButton<String>(
+            tooltip: Strings.helpMenu,
             onSelected: (v) {
               if (v == 'share') context.read<FillBloc>().add(const FillShareRequested());
             },
@@ -215,6 +217,8 @@ class _FillViewState extends State<_FillView> {
             _headerCard(context, s),
             for (var si = 0; si < t.sections.length; si++) _section(context, s, si),
             const SizedBox(height: 16),
+            _photosCard(context),
+            const SizedBox(height: 12),
             _commentCard(context, s),
           ],
         ),
@@ -229,22 +233,28 @@ class _FillViewState extends State<_FillView> {
           child: Row(
             children: [
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text('$done / $total', style: const TextStyle(fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 4),
-                    LinearProgressIndicator(value: total == 0 ? 0 : done / total),
-                  ],
+                child: HelpTip(
+                  message: Strings.helpProgress,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text('$done / $total', style: const TextStyle(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 4),
+                      LinearProgressIndicator(value: total == 0 ? 0 : done / total),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(width: 16),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
-                onPressed: () => _onPrint(context, s),
-                icon: const Icon(Icons.print),
-                label: Text(s.isReadOnly ? Strings.reprint : Strings.print),
+              HelpTip(
+                message: Strings.helpPrint,
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
+                  onPressed: () => _onPrint(context, s),
+                  icon: const Icon(Icons.print),
+                  label: Text(s.isReadOnly ? Strings.reprint : Strings.print),
+                ),
               ),
             ],
           ),
@@ -269,32 +279,41 @@ class _FillViewState extends State<_FillView> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                ActionChip(
-                  avatar: const Icon(Icons.event, size: 18),
-                  label: Text('${t.dateLabel} : ${fmtDate(e.inspectionDate)}'),
-                  onPressed: s.isReadOnly ? null : () => _pickDate(context, e),
-                ),
-                ActionChip(
-                  avatar: const Icon(Icons.person, size: 18),
-                  label: Text(
-                    '${Strings.inspector} : '
-                    '${e.inspector.isEmpty ? Strings.inspectorMissing : e.inspector}',
+                HelpTip(
+                  message: Strings.helpDate,
+                  child: ActionChip(
+                    avatar: const Icon(Icons.event, size: 18),
+                    label: Text('${t.dateLabel} : ${fmtDate(e.inspectionDate)}'),
+                    onPressed: s.isReadOnly ? null : () => _pickDate(context, e),
                   ),
-                  onPressed: s.isReadOnly ? null : () => _editInspector(context, e),
+                ),
+                HelpTip(
+                  message: Strings.helpInspector,
+                  child: ActionChip(
+                    avatar: const Icon(Icons.person, size: 18),
+                    label: Text(
+                      '${Strings.inspector} : '
+                      '${e.inspector.isEmpty ? Strings.inspectorMissing : e.inspector}',
+                    ),
+                    onPressed: s.isReadOnly ? null : () => _editInspector(context, e),
+                  ),
                 ),
               ],
             ),
             for (final f in t.fields) ...[
               const SizedBox(height: 10),
-              TextField(
-                controller: _fieldCtrls[f.key],
-                readOnly: s.isReadOnly,
-                decoration: InputDecoration(
-                  labelText: f.label,
-                  border: const OutlineInputBorder(),
-                  isDense: true,
+              HelpTip(
+                message: Strings.helpField,
+                child: TextField(
+                  controller: _fieldCtrls[f.key],
+                  readOnly: s.isReadOnly,
+                  decoration: InputDecoration(
+                    labelText: f.label,
+                    border: const OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                  onChanged: (v) => bloc.add(FillFieldChanged(f.key, v)),
                 ),
-                onChanged: (v) => bloc.add(FillFieldChanged(f.key, v)),
               ),
             ],
           ],
@@ -322,13 +341,16 @@ class _FillViewState extends State<_FillView> {
                 ),
               ),
               if (!s.isReadOnly)
-                FilledButton.tonalIcon(
-                  onPressed: () {
-                    HapticFeedback.mediumImpact();
-                    context.read<FillBloc>().add(FillSectionMarkedAllC(si));
-                  },
-                  icon: const Icon(Icons.done_all),
-                  label: const Text(Strings.allOk),
+                HelpTip(
+                  message: Strings.helpAllOk,
+                  child: FilledButton.tonalIcon(
+                    onPressed: () {
+                      HapticFeedback.mediumImpact();
+                      context.read<FillBloc>().add(FillSectionMarkedAllC(si));
+                    },
+                    icon: const Icon(Icons.done_all),
+                    label: const Text(Strings.allOk),
+                  ),
                 ),
             ],
           ),
@@ -369,29 +391,39 @@ class _FillViewState extends State<_FillView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500)),
+            HelpTip(
+              message: Strings.helpItem,
+              child: Text(label,
+                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500)),
+            ),
             const SizedBox(height: 10),
             Row(
               children: [
                 Expanded(
-                  child: AnswerButton(
-                    label: 'C',
-                    color: _green,
-                    selected: a == Answer.c,
-                    onTap: s.isReadOnly ? null : () => answer(Answer.c),
+                  child: HelpTip(
+                    message: Strings.helpC,
+                    child: AnswerButton(
+                      label: 'C',
+                      color: _green,
+                      selected: a == Answer.c,
+                      onTap: s.isReadOnly ? null : () => answer(Answer.c),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: AnswerButton(
-                    label: 'NC',
-                    color: _red,
-                    selected: a == Answer.nc,
-                    onTap: s.isReadOnly ? null : () => answer(Answer.nc),
+                  child: HelpTip(
+                    message: Strings.helpNc,
+                    child: AnswerButton(
+                      label: 'NC',
+                      color: _red,
+                      selected: a == Answer.nc,
+                      onTap: s.isReadOnly ? null : () => answer(Answer.nc),
+                    ),
                   ),
                 ),
                 IconButton(
-                  tooltip: Strings.observation,
+                  tooltip: Strings.helpObservation,
                   onPressed: s.isReadOnly
                       ? null
                       : () => setState(() {
@@ -450,9 +482,13 @@ class _FillViewState extends State<_FillView> {
             const SizedBox(height: 6),
             Wrap(
               spacing: 6,
+              runSpacing: 6,
               children: [
                 for (final q in s.template!.quickNotes)
-                  ActionChip(label: Text(q), onPressed: () => applyQuick(q)),
+                  HelpTip(
+                    message: Strings.helpQuickNote,
+                    child: ActionChip(label: Text(q), onPressed: () => applyQuick(q)),
+                  ),
               ],
             ),
           ],
@@ -461,24 +497,105 @@ class _FillViewState extends State<_FillView> {
     );
   }
 
+  // ---------------------------------------------------------------- photos
+  Widget _photosCard(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return HelpTip(
+      message: Strings.photosHelp,
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.photo_camera_outlined, size: 20, color: cs.primary),
+                  const SizedBox(width: 8),
+                  Text(
+                    Strings.photosSection,
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                Strings.photosEmptyNote,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 10),
+              LayoutBuilder(
+                builder: (context, c) {
+                  final cols = c.maxWidth >= 520 ? 4 : (c.maxWidth >= 340 ? 3 : 2);
+                  return GridView.count(
+                    crossAxisCount: cols,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    mainAxisSpacing: 8,
+                    crossAxisSpacing: 8,
+                    childAspectRatio: 1,
+                    children: [
+                      for (var i = 1; i <= 6; i++) _photoSlot(context, i),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _photoSlot(BuildContext context, int n) {
+    final cs = Theme.of(context).colorScheme;
+    return HelpTip(
+      message: Strings.photoSlotHelp,
+      child: Container(
+        decoration: BoxDecoration(
+          color: cs.surfaceContainerHighest.withValues(alpha: 0.45),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: cs.outlineVariant, width: 1.2),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.add_a_photo_outlined, color: cs.outline, size: 26),
+            const SizedBox(height: 6),
+            Text(
+              '${Strings.photoLabel} $n',
+              style: TextStyle(fontSize: 12, color: cs.outline, fontWeight: FontWeight.w500),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   // ---------------------------------------------------------------- comment
   Widget _commentCard(BuildContext context, FillState s) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: TextField(
-          controller: _commentCtrl,
-          readOnly: s.isReadOnly,
-          minLines: 3,
-          maxLines: 8,
-          textCapitalization: TextCapitalization.sentences,
-          spellCheckConfiguration: SpellCheckConfiguration(),
-          decoration: InputDecoration(
-            labelText: s.template!.commentLabel.replaceAll(':', '').trim(),
-            alignLabelWithHint: true,
-            border: const OutlineInputBorder(),
+    return HelpTip(
+      message: Strings.helpComment,
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: TextField(
+            controller: _commentCtrl,
+            readOnly: s.isReadOnly,
+            minLines: 3,
+            maxLines: 8,
+            textCapitalization: TextCapitalization.sentences,
+            spellCheckConfiguration: SpellCheckConfiguration(),
+            decoration: InputDecoration(
+              labelText: s.template!.commentLabel.replaceAll(':', '').trim(),
+              alignLabelWithHint: true,
+              border: const OutlineInputBorder(),
+            ),
+            onChanged: (v) => context.read<FillBloc>().add(FillCommentChanged(v)),
           ),
-          onChanged: (v) => context.read<FillBloc>().add(FillCommentChanged(v)),
         ),
       ),
     );

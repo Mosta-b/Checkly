@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:checkly/core/constants/strings.dart';
 import 'package:checkly/core/util/format.dart';
+import 'package:checkly/core/widgets/help_tip.dart';
 import 'package:checkly/features/checklist_templates/presentation/bloc/templates_bloc.dart';
 import 'package:checkly/features/entries/domain/entities/entry.dart';
 import 'package:checkly/features/entries/presentation/bloc/entries/entries_bloc.dart';
@@ -43,14 +44,17 @@ class _ArchivePageState extends State<ArchivePage> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-                child: TextField(
-                  decoration: const InputDecoration(
-                    prefixIcon: Icon(Icons.search),
-                    hintText: Strings.search,
-                    border: OutlineInputBorder(),
-                    isDense: true,
+                child: HelpTip(
+                  message: Strings.helpSearch,
+                  child: TextField(
+                    decoration: const InputDecoration(
+                      prefixIcon: Icon(Icons.search),
+                      hintText: Strings.search,
+                      border: OutlineInputBorder(),
+                      isDense: true,
+                    ),
+                    onChanged: (v) => setState(() => _query = v.trim()),
                   ),
-                  onChanged: (v) => setState(() => _query = v.trim()),
                 ),
               ),
               Expanded(

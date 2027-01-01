@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:checkly/core/constants/strings.dart';
 import 'package:checkly/core/util/format.dart';
+import 'package:checkly/core/widgets/help_tip.dart';
 import 'package:checkly/features/checklist_templates/domain/entities/checklist_template.dart';
 import 'package:checkly/features/checklist_templates/presentation/bloc/templates_bloc.dart';
 import 'package:checkly/features/entries/domain/entities/entry.dart';
@@ -36,14 +37,18 @@ class EntryCard extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text(
-                      template?.title ?? entry.templateId,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                    child: HelpTip(
+                      message: Strings.helpOpen,
+                      child: Text(
+                        template?.title ?? entry.templateId,
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                      ),
                     ),
                   ),
                   PopupMenuButton<String>(
+                    tooltip: Strings.helpEntryMenu,
                     onSelected: (v) => _onMenu(context, bloc, v),
                     itemBuilder: (_) => [
                       if (signed)
@@ -53,36 +58,48 @@ class EntryCard extends StatelessWidget {
                   ),
                 ],
               ),
-              Text(
-                fmtDate(entry.inspectionDate) +
-                    (extra.isEmpty ? '' : ' · $extra') +
-                    (template == null
-                        ? ''
-                        : ' · ${entry.answers.length}/${template.totalItems}'),
+              HelpTip(
+                message: Strings.helpOpen,
+                child: Text(
+                  fmtDate(entry.inspectionDate) +
+                      (extra.isEmpty ? '' : ' · $extra') +
+                      (template == null
+                          ? ''
+                          : ' · ${entry.answers.length}/${template.totalItems}'),
+                ),
               ),
               const SizedBox(height: 6),
-              _StatusChip(entry.status),
+              HelpTip(
+                message: Strings.helpStatus,
+                child: _StatusChip(entry.status),
+              ),
               const SizedBox(height: 8),
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: Row(
                   children: [
                     Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: template == null
-                            ? null
-                            : () => bloc.add(EntryPrintRequested(template, entry)),
-                        icon: const Icon(Icons.print),
-                        label: Text(signed ? Strings.reprint : Strings.print),
+                      child: HelpTip(
+                        message: Strings.helpPrint,
+                        child: OutlinedButton.icon(
+                          onPressed: template == null
+                              ? null
+                              : () => bloc.add(EntryPrintRequested(template, entry)),
+                          icon: const Icon(Icons.print),
+                          label: Text(signed ? Strings.reprint : Strings.print),
+                        ),
                       ),
                     ),
                     if (!signed) ...[
                       const SizedBox(width: 10),
                       Expanded(
-                        child: FilledButton.tonalIcon(
-                          onPressed: () => bloc.add(EntrySigned(entry)),
-                          icon: const Icon(Icons.draw),
-                          label: const Text(Strings.markSigned),
+                        child: HelpTip(
+                          message: Strings.helpSign,
+                          child: FilledButton.tonalIcon(
+                            onPressed: () => bloc.add(EntrySigned(entry)),
+                            icon: const Icon(Icons.draw),
+                            label: const Text(Strings.markSigned),
+                          ),
                         ),
                       ),
                     ],
