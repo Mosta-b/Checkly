@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:checkly/core/constants/strings.dart';
 import 'package:checkly/core/util/format.dart';
+import 'package:checkly/core/widgets/guide_tip.dart';
 import 'package:checkly/core/widgets/help_tip.dart';
 import 'package:checkly/features/checklist_templates/domain/entities/checklist_template.dart';
 import 'package:checkly/features/entries/domain/entities/entry.dart';
@@ -188,7 +189,7 @@ class _FillViewState extends State<_FillView> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(t.title, style: const TextStyle(fontSize: 16)),
+        title: _guide(s, t.title, Text(t.title, style: const TextStyle(fontSize: 16))),
         actions: [
           PopupMenuButton<String>(
             tooltip: Strings.helpMenu,
@@ -217,8 +218,6 @@ class _FillViewState extends State<_FillView> {
             _headerCard(context, s),
             for (var si = 0; si < t.sections.length; si++) _section(context, s, si),
             const SizedBox(height: 16),
-            _photosCard(context),
-            const SizedBox(height: 12),
             _commentCard(context, s),
           ],
         ),
@@ -302,19 +301,17 @@ class _FillViewState extends State<_FillView> {
             ),
             for (final f in t.fields) ...[
               const SizedBox(height: 10),
-              HelpTip(
-                message: Strings.helpField,
-                child: TextField(
+              TextField(
                   controller: _fieldCtrls[f.key],
                   readOnly: s.isReadOnly,
                   decoration: InputDecoration(
                     labelText: f.label,
                     border: const OutlineInputBorder(),
                     isDense: true,
+                    suffixIcon: _guide(s, f.label, const Icon(Icons.info_outline)),
                   ),
                   onChanged: (v) => bloc.add(FillFieldChanged(f.key, v)),
                 ),
-              ),
             ],
           ],
         ),
@@ -333,11 +330,15 @@ class _FillViewState extends State<_FillView> {
           child: Row(
             children: [
               Expanded(
-                child: Text(
-                  section.title.replaceAll(RegExp(r'\s+'), ' '),
+                child: _guide(
+                  s,
+                  section.title,
+                  Text(
+                    section.title.replaceAll(RegExp(r'\s+'), ' '),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
+                  ),
                 ),
               ),
               if (!s.isReadOnly)
@@ -391,10 +392,13 @@ class _FillViewState extends State<_FillView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            HelpTip(
-              message: Strings.helpItem,
-              child: Text(label,
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500)),
+            _guide(
+              s,
+              label,
+              SizedBox(
+                width: double.infinity,
+                child: Text(label, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500)),
+              ),
             ),
             const SizedBox(height: 10),
             Row(
@@ -497,89 +501,15 @@ class _FillViewState extends State<_FillView> {
     );
   }
 
-  // ---------------------------------------------------------------- photos
-  Widget _photosCard(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return HelpTip(
-      message: Strings.photosHelp,
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(Icons.photo_camera_outlined, size: 20, color: cs.primary),
-                  const SizedBox(width: 8),
-                  Text(
-                    Strings.photosSection,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 4),
-              Text(
-                Strings.photosEmptyNote,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 10),
-              LayoutBuilder(
-                builder: (context, c) {
-                  final cols = c.maxWidth >= 520 ? 4 : (c.maxWidth >= 340 ? 3 : 2);
-                  return GridView.count(
-                    crossAxisCount: cols,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    mainAxisSpacing: 8,
-                    crossAxisSpacing: 8,
-                    childAspectRatio: 1,
-                    children: [
-                      for (var i = 1; i <= 6; i++) _photoSlot(context, i),
-                    ],
-                  );
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _photoSlot(BuildContext context, int n) {
-    final cs = Theme.of(context).colorScheme;
-    return HelpTip(
-      message: Strings.photoSlotHelp,
-      child: Container(
-        decoration: BoxDecoration(
-          color: cs.surfaceContainerHighest.withValues(alpha: 0.45),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: cs.outlineVariant, width: 1.2),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.add_a_photo_outlined, color: cs.outline, size: 26),
-            const SizedBox(height: 6),
-            Text(
-              '${Strings.photoLabel} $n',
-              style: TextStyle(fontSize: 12, color: cs.outline, fontWeight: FontWeight.w500),
-            ),
-          ],
-        ),
-      ),
-    );
+  // ----------------------------------------------------------------- guide
+  Widget _guide(FillState s, String title, Widget child) {
+    final g = s.template!.guide[title];
+    return GuideTip(title: title, text: g?.text, image: g?.image, child: child);
   }
 
   // ---------------------------------------------------------------- comment
   Widget _commentCard(BuildContext context, FillState s) {
-    return HelpTip(
-      message: Strings.helpComment,
-      child: Card(
+    return Card(
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: TextField(
@@ -593,11 +523,11 @@ class _FillViewState extends State<_FillView> {
               labelText: s.template!.commentLabel.replaceAll(':', '').trim(),
               alignLabelWithHint: true,
               border: const OutlineInputBorder(),
+              suffixIcon: _guide(s, s.template!.commentLabel, const Icon(Icons.info_outline)),
             ),
             onChanged: (v) => context.read<FillBloc>().add(FillCommentChanged(v)),
           ),
         ),
-      ),
     );
   }
 }

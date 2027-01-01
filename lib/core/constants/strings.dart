@@ -45,17 +45,11 @@ class Strings {
   static const statusPrinted = 'Imprimé – à signer';
   static const statusSigned = 'Signé';
 
-  // Photos
-  static const photosSection = 'Photos';
-  static const photosEmptyNote = 'Emplacements prêts. Ajoutez les photos plus tard.';
-  static const photoLabel = 'Photo';
-  static const photosHelp =
-      'Photos du site : preuve visuelle des points de contrôle. Les emplacements sont vides pour l\'instant.';
-  static const photoSlotHelp =
-      'Emplacement pour une photo du site. La photo sera ajoutée plus tard.';
+  // Guide
+  static const photoSoon = 'Photo à ajouter';
 
   // Long-press help
-  static const helpHint = 'Appui long sur un élément pour voir l\'aide.';
+  static const helpHint = 'Appui long sur un titre pour voir l\'explication et la photo.';
   static const helpNewTab = 'Nouveau : créer une checklist à partir d\'un modèle.';
   static const helpPendingTab =
       'À signer : documents non imprimés, puis documents imprimés en attente de signature.';
@@ -66,9 +60,6 @@ class Strings {
   static const helpDate = 'Date de l\'inspection. Touchez pour la changer.';
   static const helpInspector =
       'Nom de l\'inspecteur. Touchez pour le changer, ou définissez-le dans Réglages.';
-  static const helpField = 'Champ du document. Touchez pour écrire.';
-  static const helpItem =
-      'Point de contrôle. Choisissez C (conforme) ou NC (non conforme). Appui long : cette aide.';
   static const helpC = 'C = conforme. Le point de contrôle est respecté.';
   static const helpNc =
       'NC = non conforme. Le point de contrôle ne va pas. Ajoutez une observation.';
@@ -77,7 +68,6 @@ class Strings {
   static const helpQuickNote =
       'Touchez pour ajouter cette phrase à l\'observation.';
   static const helpAllOk = 'Met tous les points de cette section en C.';
-  static const helpComment = 'Commentaire général pour tout le document.';
   static const helpProgress =
       'Progression : nombre de points remplis sur le total.';
   static const helpPrint =

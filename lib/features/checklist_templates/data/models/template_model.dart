@@ -13,6 +13,7 @@ class TemplateModel extends ChecklistTemplate {
     required super.signatureLabel,
     required super.visaLabel,
     required super.quickNotes,
+    super.guide,
   });
 
   factory TemplateModel.fromJson(Map<String, dynamic> j) {
@@ -35,6 +36,12 @@ class TemplateModel extends ChecklistTemplate {
       signatureLabel: (j['signatureLabel'] ?? 'Nom et prénom') as String,
       visaLabel: (j['visaLabel'] ?? 'Visa') as String,
       quickNotes: ((j['quickNotes'] ?? []) as List).cast<String>(),
+      guide: ((j['guide'] ?? {}) as Map<String, dynamic>).map(
+        (title, g) => MapEntry(
+          title,
+          GuideEntry(g['text'] as String, (g['image'] ?? '') as String),
+        ),
+      ),
     );
   }
 }

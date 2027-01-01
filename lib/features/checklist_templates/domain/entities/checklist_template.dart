@@ -15,6 +15,7 @@ class ChecklistTemplate extends Equatable {
     required this.signatureLabel,
     required this.visaLabel,
     required this.quickNotes,
+    this.guide = const {},
   });
 
   final String id;
@@ -28,6 +29,9 @@ class ChecklistTemplate extends Equatable {
   final String signatureLabel;
   final String visaLabel;
   final List<String> quickNotes;
+
+  /// Long-press explanations, keyed by the exact title shown on screen.
+  final Map<String, GuideEntry> guide;
 
   int get totalItems => sections.fold(0, (n, s) => n + s.items.length);
 
@@ -44,6 +48,7 @@ class ChecklistTemplate extends Equatable {
         signatureLabel,
         visaLabel,
         quickNotes,
+        guide,
       ];
 }
 
@@ -65,4 +70,14 @@ class TemplateSection extends Equatable {
 
   @override
   List<Object?> get props => [title, items];
+}
+
+class GuideEntry extends Equatable {
+  const GuideEntry(this.text, this.image);
+
+  final String text;
+  final String image; // asset path; may not exist yet
+
+  @override
+  List<Object?> get props => [text, image];
 }
