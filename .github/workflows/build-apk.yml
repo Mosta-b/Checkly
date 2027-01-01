@@ -2,7 +2,8 @@ name: Build Android APK
 
 on:
   push:
-  workflow_dispatch:
+    tags:
+      - '**'
 
 permissions:
   contents: write
@@ -27,8 +28,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp build/app/outputs/flutter-apk/app-release.apk checkly.apk
-          gh release create "build-${{ github.run_number }}" checkly.apk \
-            --target "$GITHUB_SHA" \
-            --title "Checkly build ${{ github.run_number }}" \
-            --notes "Built from $GITHUB_REF_NAME" \
+          gh release create "$GITHUB_REF_NAME" checkly.apk \
+            --verify-tag \
+            --title "Checkly $GITHUB_REF_NAME" \
+            --notes "Checkly $GITHUB_REF_NAME" \
             --latest

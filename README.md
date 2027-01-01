@@ -9,7 +9,14 @@ see [Adding a checklist](#adding-a-checklist).
 
 ## Get the app
 
-GitHub builds an APK on every push and publishes it. Open
+GitHub builds and publishes a release only when I push a tag:
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+Use a new tag name each time. Then open
 [Releases](https://github.com/Mosta-b/Checkly/releases/latest), download
 `checkly.apk` and install it.
 
@@ -63,7 +70,7 @@ A different layout needs changes in the app and in
 ```
 
 3. Put the pictures in `assets/images/guide/`.
-4. Commit and push. GitHub builds the new APK. The app finds the new file by itself.
+4. Commit, push, then push a new tag to build the APK. The app finds the new file by itself.
 
 Rules:
 
